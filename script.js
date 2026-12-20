@@ -709,7 +709,7 @@ function initSplash() {
     advanced = true;
     if (advanceTimer) clearTimeout(advanceTimer);
     splash.classList.add('gone');
-    setTimeout(() => splash.remove(), 750);
+    setTimeout(() => splash.remove(), 1500);
   };
 
   /* Poster stays up while the music plays; it only leaves after the
@@ -733,7 +733,7 @@ function initSplash() {
      usually block sound before any interaction; if blocked, the poster
      waits for a tap instead of auto-advancing in silence. */
   startMusic().then((ok) => {
-    if (ok) scheduleAdvance(15000);
+    if (ok) scheduleAdvance(20000);
   });
 
   splash.addEventListener('click', () => {
@@ -743,7 +743,7 @@ function initSplash() {
       startMusic().then((ok) => {
         if (ok) {
           if (tapHint) tapHint.textContent = 'Ketuk lagi untuk masuk 🩷';
-          scheduleAdvance(7000);
+          scheduleAdvance(20000);
         }
       });
     } else {

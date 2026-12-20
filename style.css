@@ -99,7 +99,7 @@ body {
   background: linear-gradient(135deg, #2B0A1E, #4A1030, #E91E8C);
   overflow: hidden;
   cursor: pointer;
-  transition: opacity .7s ease;
+  transition: opacity 1.4s ease;
 }
 #splash.gone { opacity: 0; pointer-events: none; }
 
