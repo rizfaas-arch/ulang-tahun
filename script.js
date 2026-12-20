@@ -733,7 +733,7 @@ function initSplash() {
      usually block sound before any interaction; if blocked, the poster
      waits for a tap instead of auto-advancing in silence. */
   startMusic().then((ok) => {
-    if (ok) scheduleAdvance(20000);
+    if (ok) scheduleAdvance(12000);
   });
 
   splash.addEventListener('click', () => {
@@ -743,7 +743,7 @@ function initSplash() {
       startMusic().then((ok) => {
         if (ok) {
           if (tapHint) tapHint.textContent = 'Ketuk lagi untuk masuk 🩷';
-          scheduleAdvance(20000);
+          scheduleAdvance(12000);
         }
       });
     } else {
