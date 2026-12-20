@@ -420,6 +420,7 @@ function viewDetail(index) {
 function playTrailer(vid) {
   if (!vid) { snackbar('URL trailer tidak valid'); return; }
   const box = document.getElementById('trailer-box');
+  const bgm = document.getElementById('intro-music'); if (bgm) bgm.pause();
   if (!box) return;
   if (!box.querySelector('iframe')) {
     box.innerHTML =
