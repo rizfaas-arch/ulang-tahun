@@ -16,7 +16,7 @@ hope you enjoy
     image: 'assets/images/captcha.webp',
     rating: 9.5,
     genre: 'About You',
-    trailerUrl: 'https://youtube.com/shorts/UQOy-gwXvAk',
+    trailerUrl: 'https://youtu.be/lB8ASupNtlw',
     characterImage: 'assets/images/captcha_ava.webp',
   },
   {
@@ -52,7 +52,7 @@ untuk membuatku berani merasakannya lagi.
     image: 'assets/images/usv2.webp',
     rating: 8.8,
     genre: 'Happy Day',
-    trailerUrl: 'https://youtu.be/MK1Qttx0Gvg',
+    trailerUrl: 'https://youtu.be/HEAn4FqXFY4',
     characterImage: 'assets/images/us2ava.webp',
   },
   {
@@ -71,7 +71,7 @@ that God created.
     image: 'assets/images/HBD2.webp',
     rating: 10,
     genre: 'Act my age',
-    trailerUrl: 'https://youtube.com/shorts/jcjYF7c5DZQ?feature=share',
+    trailerUrl: 'https://youtu.be/ttL41AmCXO4',
     characterImage: 'assets/images/nai.webp',
   },
   {
@@ -89,7 +89,7 @@ who's got everything you're searching for.
     image: 'assets/images/naiyaa.webp',
     rating: 10,
     genre: 'Fineshyt',
-    trailerUrl: 'https://youtu.be/w0vrAhXW1Zo',
+    trailerUrl: 'https://youtu.be/9t3xxOAMh4Q',
     characterImage: 'assets/images/naiv.webp',
   },
   {
@@ -718,7 +718,7 @@ function initSplash() {
     setTimeout(() => splash.remove(), 750);
   };
   splash.addEventListener('click', advance);
-  setTimeout(advance, 6000);
+  setTimeout(advance, 10000);
 }
 
 /* ===== Init ===== */

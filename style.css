@@ -5,22 +5,22 @@
 }
 
 :root {
-  --accent: #0FC8F7;        /* Color.fromARGB(255, 15, 200, 247) */
-  --accent2: #00E5FF;       /* splash / about accent */
-  --teal: #00ACC1;
-  --cyan-accent: #18FFFF;
+  --accent: #FF4FA3;        /* Color.fromARGB(255, 15, 200, 247) */
+  --accent2: #FF77B7;       /* splash / about accent */
+  --teal: #E91E8C;
+  --cyan-accent: #FF9EC7;
 }
 
 body[data-theme="dark"] {
-  --bg: #000;
+  --bg: #16060F;
   --text: #fff;
   --text-70: rgba(255,255,255,.7);
   --text-60: rgba(255,255,255,.6);
   --text-54: rgba(255,255,255,.54);
   --text-50: rgba(255,255,255,.5);
   --appbar-bg: transparent;
-  --search-fill: #212121;   /* grey[900] */
-  --chip-bg: #303030;       /* grey[850] */
+  --search-fill: #2A1220;   /* grey[900] */
+  --chip-bg: #3A1A2C;       /* grey[850] */
   --chip-text: rgba(255,255,255,.7);
   --card-info-bg: rgba(255,255,255,.05);
   --card-info-border: rgba(255,255,255,.1);
@@ -29,7 +29,7 @@ body[data-theme="dark"] {
 }
 
 body[data-theme="light"] {
-  --bg: #fff;
+  --bg: #FFF5F9;
   --text: #000;
   --text-70: rgba(0,0,0,.7);
   --text-60: rgba(0,0,0,.6);
@@ -42,7 +42,7 @@ body[data-theme="light"] {
   --card-info-bg: #F5F5F5;  /* grey.shade100 */
   --card-info-border: #E0E0E0;
   --divider: rgba(0,0,0,.12);
-  --wish-text: #263238;     /* blueGrey.shade900 */
+  --wish-text: #4A1030;     /* blueGrey.shade900 */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -51,7 +51,7 @@ html, body { height: 100%; }
 
 body {
   font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #001F2F, #003949 55%, #00586B);
+  background: linear-gradient(135deg, #2B0A1E, #4A1030 55%, #7A1E4F);
   color: var(--text);
 }
 
@@ -96,7 +96,7 @@ body {
 /* ---------- Splash ---------- */
 #splash {
   position: absolute; inset: 0; z-index: 50;
-  background: linear-gradient(135deg, #001F2F, #003949, #00ACC1);
+  background: linear-gradient(135deg, #2B0A1E, #4A1030, #E91E8C);
   overflow: hidden;
   cursor: pointer;
   transition: opacity .7s ease;
@@ -107,7 +107,7 @@ body {
 #hearts .heart {
   position: absolute;
   bottom: -48px;
-  color: rgba(255,255,255,.3);
+  color: rgba(255,158,199,.45);
   animation: floatUp 12s linear infinite;
   will-change: transform, opacity;
 }
@@ -134,7 +134,7 @@ body {
   width: 120px; height: 120px;
   display: grid; place-items: center;
   border-radius: 50%;
-  box-shadow: 0 0 35px 8px rgba(0,229,255,.6);
+  box-shadow: 0 0 35px 8px rgba(255,119,183,.6);
 }
 .splash-icon .mir { font-size: 120px; color: var(--accent2); }
 .splash-title {
@@ -411,9 +411,9 @@ body {
   display: flex; align-items: center; gap: 4px;
   margin-bottom: 12px; padding: 16px;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(0,229,255,.14), rgba(0,151,167,.25));
-  border: 1.3px solid rgba(24,255,255,.5);
-  box-shadow: 0 6px 12px 1px rgba(24,255,255,.12);
+  background: linear-gradient(135deg, rgba(255,119,183,.14), rgba(233,30,140,.25));
+  border: 1.3px solid rgba(255,158,199,.5);
+  box-shadow: 0 6px 12px 1px rgba(255,158,199,.12);
   animation: wishIn .45s ease both;
 }
 .wish-tile.leaving { animation: wishOut .35s ease both; }
@@ -432,7 +432,7 @@ body {
 }
 .wish-tile .tile-btn {
   background: none; border: none; cursor: pointer; padding: 6px;
-  color: #00E5FF; border-radius: 50%;
+  color: #FF77B7; border-radius: 50%;
 }
 .wish-tile .tile-btn .mi { font-size: 22px; }
 
@@ -445,7 +445,7 @@ body {
 }
 .dialog {
   width: 100%; max-width: 360px;
-  background: #00333A; border-radius: 20px; padding: 20px;
+  background: #3A0E28; border-radius: 20px; padding: 20px;
   animation: dialogIn .25s ease both;
 }
 @keyframes dialogIn {
@@ -485,7 +485,7 @@ body[data-theme="light"] .typewriter { color: rgba(0,0,0,.87); }
 
 .wish-input-wrap {
   margin-top: 15px; border-radius: 20px;
-  background: linear-gradient(135deg, #00E5FF, #00ACC1);
+  background: linear-gradient(135deg, #FF77B7, #E91E8C);
 }
 .wish-input {
   display: flex; align-items: center; gap: 10px;
@@ -542,7 +542,7 @@ body[data-theme="light"] .wish-note { color: rgba(0,0,0,.87); }
 }
 .about-icon {
   width: 165px; height: 165px; border-radius: 50%;
-  background: rgba(0,229,255,.12);
+  background: rgba(255,119,183,.12);
   display: grid; place-items: center;
 }
 .about-icon .mir { font-size: 95px; color: var(--accent2); }
@@ -556,7 +556,7 @@ body[data-theme="light"] .wish-note { color: rgba(0,0,0,.87); }
 }
 .about-bar {
   margin-top: 40px; width: 110px; height: 2px; border-radius: 10px;
-  background: rgba(0,229,255,.8);
+  background: rgba(255,119,183,.8);
 }
 .about-signature {
   margin-top: 25px; font-size: 14px; font-style: italic; color: var(--text-60);
@@ -695,3 +695,24 @@ body[data-theme="light"] .wish-note { color: rgba(0,0,0,.87); }
   .splash-title { font-size: 44px; }
   .splash-sub { font-size: 19px; }
 }
+
+/* ---------- Poster popup (splash) ---------- */
+#splash { background: radial-gradient(120% 90% at 50% 0%, #7A1E4F 0%, #4A1030 55%, #2B0A1E 100%); }
+.splash-poster-wrap {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 18px 18px 54px;
+  animation: splashIn 1.2s cubic-bezier(.34,1.4,.64,1) both;
+}
+.splash-poster {
+  max-width: 100%; max-height: calc(100dvh - 110px);
+  object-fit: contain; border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 3px rgba(255,119,183,.55), 0 0 45px rgba(255,79,163,.45);
+}
+.splash-tap {
+  position: absolute; left: 0; right: 0; bottom: 18px;
+  text-align: center; color: #FFD3E6; font-size: 14px; letter-spacing: .4px;
+  animation: tapPulse 1.6s ease-in-out infinite;
+}
+@keyframes tapPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .splash-tap { animation: none; } }
