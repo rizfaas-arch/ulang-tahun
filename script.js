@@ -699,30 +699,62 @@ function initSplash() {
 
   const splash = document.getElementById('splash');
   const music = document.getElementById('intro-music');
+  const tapHint = splash.querySelector('.splash-tap');
   let musicStarted = false;
-  const startMusic = () => {
-    if (musicStarted) return;
-    musicStarted = true;
-    const p = music.play();
-    if (p && p.catch) p.catch(() => { musicStarted = false; });
-  };
-  /* Try autoplay; if the browser blocks it, start on first tap anywhere. */
-  startMusic();
-  document.addEventListener('pointerdown', startMusic);
-
   let advanced = false;
+  let advanceTimer = null;
+
   const advance = () => {
     if (advanced) return;
     advanced = true;
+    if (advanceTimer) clearTimeout(advanceTimer);
     splash.classList.add('gone');
     setTimeout(() => splash.remove(), 750);
   };
-  splash.addEventListener('click', advance);
-  setTimeout(advance, 10000);
+
+  /* Poster stays up while the music plays; it only leaves after the
+     music has had time to be heard with the poster on screen. */
+  const scheduleAdvance = (ms) => {
+    if (advanceTimer) clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(advance, ms);
+  };
+
+  const startMusic = () => {
+    if (musicStarted) return Promise.resolve(true);
+    musicStarted = true;
+    const p = music.play();
+    if (p && p.then) {
+      return p.then(() => true).catch(() => { musicStarted = false; return false; });
+    }
+    return Promise.resolve(true);
+  };
+
+  /* Try to start the music the moment the poster appears. Browsers
+     usually block sound before any interaction; if blocked, the poster
+     waits for a tap instead of auto-advancing in silence. */
+  startMusic().then((ok) => {
+    if (ok) scheduleAdvance(15000);
+  });
+
+  splash.addEventListener('click', () => {
+    if (!musicStarted) {
+      /* First tap: start the music NOW, keep the poster on screen so
+         the music is heard together with it, then move on. */
+      startMusic().then((ok) => {
+        if (ok) {
+          if (tapHint) tapHint.textContent = 'Ketuk lagi untuk masuk 🩷';
+          scheduleAdvance(7000);
+        }
+      });
+    } else {
+      /* Music already playing: a tap means "enter now". */
+      advance();
+    }
+  });
 }
 
 /* ===== Init ===== */
 applyTheme();
 if (!location.hash) history.replaceState(null, '', '#/home');
-render();
 initSplash();
+render();
