@@ -625,7 +625,7 @@ function viewProfile() {
       topNav('profile') +
     '</header>' +
     '<div class="profile-body">' +
-      '<img class="avatar" src="assets/images/naiya.webp" alt="">' +
+      '<img class="avatar" src="assets/images/favicon.png" alt="">' +
       '<div class="profile-name">Naila Alisia Namira</div>' +
       '<div class="profile-quote">“keep being you”</div>' +
       '<div class="info-card">' +
